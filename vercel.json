@@ -7,6 +7,9 @@
   "functions": {
     "api/upload-file.js": { "maxDuration": 30 }
   },
+  "rewrites": [
+    { "source": "/resources/:slug", "destination": "/api/resource?slug=:slug" }
+  ],
   "redirects": [
     { "source": "/index.html",              "destination": "/",                    "statusCode": 301 },
     { "source": "/about.html",              "destination": "/about",               "statusCode": 301 },
