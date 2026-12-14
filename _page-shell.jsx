@@ -6,12 +6,13 @@ function PageShell({ eyebrow, title, lead, children, screen }) {
   return (
     <div data-screen-label={screen}>
       <TopNav onCta={() => { window.location.href = '/#contact'; }} />
-      <section className="cs-page-hero" id="main-content">
+      {/* No title → compact bar with just the back link; the page renders its own <h1> lower down. */}
+      <section className="cs-page-hero" id="main-content" style={title ? undefined : { padding: '20px 32px' }}>
         <div className="cs-page-hero__inner">
           <a className="cs-back" href="/"><Lucide name="arrow-left" size={14} /> Back to home</a>
-          {eyebrow && <div className="cs-eyebrow">{eyebrow}</div>}
-          <h1 className="cs-page-hero__title">{title}</h1>
-          {lead && <p className="cs-lead">{lead}</p>}
+          {title && eyebrow && <div className="cs-eyebrow">{eyebrow}</div>}
+          {title && <h1 className="cs-page-hero__title">{title}</h1>}
+          {title && lead && <p className="cs-lead">{lead}</p>}
         </div>
       </section>
       {children}

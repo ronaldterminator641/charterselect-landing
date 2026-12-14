@@ -6,8 +6,8 @@
 // Schema consumed by the shell generator (extra fields like `icon`, `num`,
 // `flag`, `emoji`, `head`, `image`, `badge`, `form` are layout-only and
 // ignored by it):
-//   hero:     { eyebrow?, title, lead? }         → <h1> + lead <p>
-//   sections: [{ id, eyebrow?, h2?, paras?[], bullets?[],
+//   hero?:    { eyebrow?, title, lead? }         → <h1> + lead <p> (omit to place the <h1> in a section)
+//   sections: [{ id, eyebrow?, h1?, h2?, paras?[], bullets?[],
 //                items?[{ title, body, icon? }],  → <h3> + <p>
 //                quotes?[{ quote, name, role?, date?, outcome? }] }]
 //   cta:      { h2, para, button? }
@@ -18,14 +18,86 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   return {
     htmlFile: 'employee-benefits.html',
-    hero: {
-      eyebrow: 'Employee Benefits',
-      title: '7 Reasons Your Charter School Health Insurance Plan Is Costing More Than It Should',
-      lead: "These are the cost drivers most brokers don't surface — because fixing them requires more work than renewing the same carrier contract.",
-    },
     sections: [
       {
+        id: 'challenge',
+        eyebrow: 'Benefits Challenge Check',
+        h2: 'What is your biggest health insurance challenge right now?',
+        paras: [
+          "Select the one that matters most — we'll share what we typically find in that area.",
+        ],
+        items: [
+          {
+            title: 'Controlling rising costs',
+            emoji: '📈',
+            head: 'The most common challenge we hear.',
+            body: "Rising premiums affect nearly every school we work with. The fix usually starts with understanding what's actually driving your claims — carrier markup, pharmacy costs, or utilization patterns. A benefits review puts numbers on it.",
+          },
+          {
+            title: 'Improving staff benefits without increasing budget',
+            emoji: '🎯',
+            head: 'More value from the same dollar.',
+            body: 'Restructuring plan design, adding voluntary benefits, or shifting to a level-funded model can meaningfully improve what employees receive without increasing your premium contribution. We see this regularly when schools move off fully-insured carrier contracts.',
+          },
+          {
+            title: 'Low employee participation and engagement',
+            emoji: '🤝',
+            head: 'A benefits problem and a communication problem.',
+            body: "Low participation often signals that employees don't understand the plan, don't trust it, or feel it's too expensive for what it delivers. One-on-one enrollment support for every employee — not a group meeting — consistently moves the needle.",
+          },
+          {
+            title: 'Benefits administration time drain',
+            emoji: '⏱️',
+            head: 'Your HR coordinator deserves backup.',
+            body: "Billing reconciliation, onboarding enrollments, and answering staff benefits questions can consume hours your team doesn't have. We handle those functions — your team stays focused on the school, not the carrier.",
+          },
+          {
+            title: "Not knowing if our current plan is competitive",
+            emoji: '🔍',
+            head: 'Benchmarking answers that question.',
+            body: "Most schools don't know how their benefits compare until they're already losing staff to better offers. A benchmarking review shows you exactly where you stand against comparable charter schools and what it would take to close the gap.",
+          },
+        ],
+        // Form / follow-up microcopy — layout-only, rendered by the interactive
+        // widget in the page JSX; ignored by the shell generator.
+        form: {
+          intro: 'Enter your info and CharterSelect will follow up with specifics for your school.',
+          nameLabel: 'Your Name *',
+          namePlaceholder: 'Jane Smith',
+          schoolLabel: 'School Name *',
+          schoolPlaceholder: 'Lincoln Charter Academy',
+          emailLabel: 'Your Email *',
+          emailPlaceholder: 'jane@yourschool.org',
+          submitting: 'Submitting…',
+          submit: 'Get Insights for My School',
+          lock: 'Your info stays private · No sales call required · No obligation',
+          thanksPrefix: 'Thanks, ',
+          thanksSuffix: '.',
+          doneBody1: 'CharterSelect will follow up with specifics for ',
+          doneBody2: ' and what we typically find at schools like ',
+          doneBody3: '. In the meantime, book a quick call to go deeper.',
+          bookCall: 'Book a 20-min Call',
+        },
+      },
+      {
+        id: 'featured-quote',
+        badge: 'Built from scratch · Insurance + HR structured for a charter from day one',
+        quotes: [
+          {
+            quote: 'Aaron came in and supported us so much with our insurance, insurance selection, and guidance for these critical human resources elements. He also went above and beyond and completed work that I did not have the capacity to do.',
+            name: 'Mia Coffing, M.Ed., BCBA',
+            role: 'Executive Director · Prospect Academy',
+            image: 'coffing-mia-13.avif',
+          },
+        ],
+      },
+      {
         id: 'reasons',
+        eyebrow: 'Employee Benefits',
+        h1: '7 Reasons Your Charter School Health Insurance Plan Is Costing More Than It Should',
+        paras: [
+          "These are the cost drivers most brokers don't surface — because fixing them requires more work than renewing the same carrier contract.",
+        ],
         items: [
           {
             icon: 'trending-up',
@@ -97,78 +169,6 @@
           { icon: 'landmark', title: 'Funding Strategy', body: "Fully-insured, level-funded, or self-funded — we benchmark your actual claims data against each structure and recommend the one that serves your school's financial position." },
           { icon: 'bar-chart-2', title: 'Renewal Benchmarking', body: "We pull peer data from comparable charter schools to show you whether your renewal offer is fair — and use that to negotiate terms your carrier didn't volunteer." },
         ],
-      },
-      {
-        id: 'featured-quote',
-        badge: 'Built from scratch · Insurance + HR structured for a charter from day one',
-        quotes: [
-          {
-            quote: 'Aaron came in and supported us so much with our insurance, insurance selection, and guidance for these critical human resources elements. He also went above and beyond and completed work that I did not have the capacity to do.',
-            name: 'Mia Coffing, M.Ed., BCBA',
-            role: 'Executive Director · Prospect Academy',
-            image: 'coffing-mia-13.avif',
-          },
-        ],
-      },
-      {
-        id: 'challenge',
-        eyebrow: 'Benefits Challenge Check',
-        h2: 'What is your biggest health insurance challenge right now?',
-        paras: [
-          "Select the one that matters most — we'll share what we typically find in that area.",
-        ],
-        items: [
-          {
-            title: 'Controlling rising costs',
-            emoji: '📈',
-            head: 'The most common challenge we hear.',
-            body: "Rising premiums affect nearly every school we work with. The fix usually starts with understanding what's actually driving your claims — carrier markup, pharmacy costs, or utilization patterns. A benefits review puts numbers on it.",
-          },
-          {
-            title: 'Improving staff benefits without increasing budget',
-            emoji: '🎯',
-            head: 'More value from the same dollar.',
-            body: 'Restructuring plan design, adding voluntary benefits, or shifting to a level-funded model can meaningfully improve what employees receive without increasing your premium contribution. We see this regularly when schools move off fully-insured carrier contracts.',
-          },
-          {
-            title: 'Low employee participation and engagement',
-            emoji: '🤝',
-            head: 'A benefits problem and a communication problem.',
-            body: "Low participation often signals that employees don't understand the plan, don't trust it, or feel it's too expensive for what it delivers. One-on-one enrollment support for every employee — not a group meeting — consistently moves the needle.",
-          },
-          {
-            title: 'Benefits administration time drain',
-            emoji: '⏱️',
-            head: 'Your HR coordinator deserves backup.',
-            body: "Billing reconciliation, onboarding enrollments, and answering staff benefits questions can consume hours your team doesn't have. We handle those functions — your team stays focused on the school, not the carrier.",
-          },
-          {
-            title: "Not knowing if our current plan is competitive",
-            emoji: '🔍',
-            head: 'Benchmarking answers that question.',
-            body: "Most schools don't know how their benefits compare until they're already losing staff to better offers. A benchmarking review shows you exactly where you stand against comparable charter schools and what it would take to close the gap.",
-          },
-        ],
-        // Form / follow-up microcopy — layout-only, rendered by the interactive
-        // widget in the page JSX; ignored by the shell generator.
-        form: {
-          intro: 'Enter your info and CharterSelect will follow up with specifics for your school.',
-          nameLabel: 'Your Name *',
-          namePlaceholder: 'Jane Smith',
-          schoolLabel: 'School Name *',
-          schoolPlaceholder: 'Lincoln Charter Academy',
-          emailLabel: 'Your Email *',
-          emailPlaceholder: 'jane@yourschool.org',
-          submitting: 'Submitting…',
-          submit: 'Get Insights for My School',
-          lock: 'Your info stays private · No sales call required · No obligation',
-          thanksPrefix: 'Thanks, ',
-          thanksSuffix: '.',
-          doneBody1: 'CharterSelect will follow up with specifics for ',
-          doneBody2: ' and what we typically find at schools like ',
-          doneBody3: '. In the meantime, book a quick call to go deeper.',
-          bookCall: 'Book a 20-min Call',
-        },
       },
     ],
   };

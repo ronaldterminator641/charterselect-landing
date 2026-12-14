@@ -49,6 +49,7 @@ function renderQuote(q) {
 
 function renderSection(s) {
   const out = [];
+  if (s.h1) out.push(`<h1>${esc(s.h1)}</h1>`);
   if (s.h2) out.push(`<h2>${esc(s.h2)}</h2>`);
   for (const p of s.paras || []) out.push(`<p>${esc(p)}</p>`);
   if (s.link) out.push(`<p>${esc(s.link.before || '')}<a href="${esc(s.link.href)}">${esc(s.link.text)}</a>${esc(s.link.after || '')}</p>`);
@@ -77,8 +78,10 @@ function renderShell(content) {
   const parts = [];
   parts.push('<header><nav>' + NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' | ') + '</nav></header>');
   parts.push('<main>');
-  parts.push(`<h1>${esc(content.hero.title)}</h1>`);
-  if (content.hero.lead) parts.push(`<p>${esc(content.hero.lead)}</p>`);
+  if (content.hero) {
+    parts.push(`<h1>${esc(content.hero.title)}</h1>`);
+    if (content.hero.lead) parts.push(`<p>${esc(content.hero.lead)}</p>`);
+  }
   for (const s of content.sections || []) parts.push(renderSection(s));
   if (content.cta) {
     parts.push(`<h2>${esc(content.cta.h2)}</h2>`);
